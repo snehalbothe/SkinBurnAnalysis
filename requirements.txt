@@ -1,0 +1,28 @@
+# Core
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.2
+scikit-learn==1.5.1
+
+# Deep Learning
+tensorflow==2.15.0
+keras==2.15.0
+
+# Image Processing
+opencv-python==4.10.0.84
+albumentations==1.4.10
+
+# Backend
+flask==3.0.3
+flask-cors==4.0.1
+
+# Database
+sqlalchemy==2.0.32
+
+# Visualization & Utils
+seaborn==0.13.2
+jupyterlab==4.2.5
+h5py==3.11.0
+
+# Optional (LLM Integration later)
+openai==1.42.0

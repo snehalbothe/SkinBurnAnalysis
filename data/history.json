@@ -1,0 +1,254 @@
+[
+    {
+        "image": "uploads/img278_jpg.rf.e9f7085ebea8e16f63ede0e0ed36be47.jpg",
+        "burn_type": "3rd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "A severe, full-thickness (3rd degree) electrical burn on the forearm with significant tissue destruction and charring. High-voltage mechanism often results in deep internal damage beyond what is visible on the surface.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Call emergency services (911) immediately. Do not touch the person if they are still in contact with the power source. Cover the wound loosely with a sterile, non-stick dressing. Do not apply any ointments, ice, or home remedies.",
+            "warning_signs": "Loss of consciousness, heart palpitations, difficulty breathing, or signs of shock (rapid pulse, pale/clammy skin).",
+            "infection_risk": "High",
+            "healing_time": "Months; will require surgery (skin grafts) and extensive rehabilitation.",
+            "tissue_depth": "Subcutaneous and potentially deeper structures (muscle, bone)",
+            "cnn_confidence": "91.28%"
+        },
+        "timestamp": "2026-04-14 23:12:18",
+        "patient": {
+            "name": "Aryan Shah",
+            "age": "5",
+            "gender": "Male"
+        }
+    },
+    {
+        "image": "uploads/img1282_jpg.rf.f0c461767c2de9e70783c65fc12b8c9a.jpg",
+        "burn_type": "3rd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "A severe and extensive full-thickness (third-degree) burn affecting the palm and fingers of the hand. The wound exhibits deep tissue exposure, areas of white/yellow slough, and significant necrotic eschar. Such injuries carry a high risk of permanent functional impairment and require specialized care.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Immediately cover the hand with a clean, dry, non-adherent dressing and seek emergency medical attention at a specialized burn center. Do not apply any ointments, ice, or household remedies.",
+            "warning_signs": "Any deep burn involving the hands, feet, face, or joints is a medical emergency. Monitor for signs of infection such as fever, increasing pain, or spreading redness.",
+            "infection_risk": "High",
+            "healing_time": "Months; will require surgical debridement, skin grafting, and long-term physical therapy.",
+            "tissue_depth": "Subcutaneous (Full-thickness)",
+            "cnn_confidence": "73.17%"
+        },
+        "timestamp": "2026-04-15 20:16:49",
+        "patient": {
+            "name": "Nikita",
+            "age": "21",
+            "gender": "Female"
+        }
+    },
+    {
+        "image": "uploads/img753_jpg.rf.109a3e7548da4ae536adce46f6ea5270.jpg",
+        "burn_type": "2nd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "Erythematous dorsal hand with multiple discrete, deep, punched-out ulcerative lesions. This is consistent with a deep partial-thickness or full-thickness injury, often seen in chemical burns.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Immediately rinse the area with cool (not cold) running water for at least 20 minutes. Remove any jewelry before swelling occurs. Cover the area loosely with a clean, dry, non-adherent dressing.",
+            "warning_signs": "Increasing pain, spreading redness, swelling, fever, chills, or foul-smelling discharge. All deep burns to the hand require immediate emergency evaluation.",
+            "infection_risk": "High",
+            "healing_time": "4-8 weeks; may require specialized wound care or skin grafting",
+            "tissue_depth": "Dermis to Subcutaneous",
+            "cnn_confidence": "60.25%"
+        },
+        "timestamp": "2026-04-17 11:09:35",
+        "patient": {
+            "name": "John ",
+            "age": "34",
+            "gender": "Male"
+        }
+    },
+    {
+        "image": "uploads/img753_jpg.rf.109a3e7548da4ae536adce46f6ea5270.jpg",
+        "burn_type": "2nd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "Extensive erythema on the dorsal hand with multiple deep, focal ulcerative lesions. These features are highly suggestive of a deep partial-thickness or localized full-thickness burn.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Cool the area with cool (not cold) running water for 20 minutes. Avoid ice, ointments, or home remedies. Cover with a clean, non-adherent dressing and seek emergency medical care immediately.",
+            "warning_signs": "Increasing pain, redness spreading away from the site, pus, fever, chills, or loss of sensation/movement in the fingers.",
+            "infection_risk": "High",
+            "healing_time": "3-6 weeks, potentially longer; may require surgical intervention or specialized wound care.",
+            "tissue_depth": "Dermis (Deep Partial-thickness) with focal areas possibly reaching the Subcutaneous layer.",
+            "cnn_confidence": "60.25%"
+        },
+        "timestamp": "2026-04-17 11:12:40",
+        "patient": {
+            "name": "xyz",
+            "age": "55",
+            "gender": "Male"
+        }
+    },
+    {
+        "image": "uploads/img401_jpg.rf.b25ca9ee013ed0743d0110ca91839689.jpg",
+        "burn_type": "2nd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "Extensive area of intense erythema with multiple large, fluid-filled blisters (bullae) and areas of denuded skin on the hand. These findings are characteristic of a deep partial-thickness (second-degree) burn.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Immediately cool the burn with running room-temperature water for 20 minutes. Do not apply ice, butter, or ointments. Remove any rings or jewelry before swelling occurs. Cover loosely with a clean, dry, non-stick bandage or plastic wrap.",
+            "warning_signs": "Seek emergency care for fever, worsening pain, spreading redness, foul odor, or pus drainage. Hand burns require specialized medical evaluation to prevent loss of function.",
+            "infection_risk": "High",
+            "healing_time": "2-4 weeks",
+            "tissue_depth": "Dermis",
+            "cnn_confidence": "78.53%"
+        },
+        "timestamp": "2026-04-19 17:58:56",
+        "patient": {
+            "name": "David Beckham",
+            "age": "67",
+            "gender": "Male"
+        }
+    },
+    {
+        "image": "uploads/img186_jpg.rf.a391c98ff816adcc2779aa4948ebc5b2.jpg",
+        "burn_type": "Not a Skin Burn",
+        "report": {
+            "is_burn": false,
+            "clinical_note": "N/A",
+            "triage_category": "N/A",
+            "recommended_first_aid": "N/A",
+            "warning_signs": "N/A",
+            "infection_risk": "N/A",
+            "healing_time": "N/A",
+            "tissue_depth": "N/A",
+            "cnn_confidence": "N/A"
+        },
+        "timestamp": "2026-04-19 18:02:23",
+        "patient": {
+            "name": "Josh",
+            "age": "67",
+            "gender": "Male"
+        }
+    },
+    {
+        "image": "uploads/img753_jpg.rf.109a3e7548da4ae536adce46f6ea5270.jpg",
+        "burn_type": "2nd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "Extensive erythema on the dorsal hand with multiple deep, focal ulcerations. The presentation is highly suggestive of a deep partial-thickness injury, potentially from a chemical agent.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Immediately flush the area with lukewarm running water for at least 20 minutes. Remove any jewelry or restrictive clothing before swelling occurs. Cover the area loosely with a sterile, non-stick dressing or clean plastic wrap. Seek emergency medical evaluation immediately.",
+            "warning_signs": "Severe or worsening pain, signs of infection (fever, pus, spreading redness), or any numbness/tingling in the fingers.",
+            "infection_risk": "High",
+            "healing_time": "3-6 weeks, potentially requiring specialized care",
+            "tissue_depth": "Dermis (Deep partial-thickness)",
+            "cnn_confidence": "60.25%"
+        },
+        "timestamp": "2026-04-19 18:03:09",
+        "patient": {
+            "name": "David",
+            "age": "30",
+            "gender": "Male"
+        }
+    },
+    {
+        "image": "uploads/img396_jpg.rf.5cb1f6115b45ae122ba9a4799e329587.jpg",
+        "burn_type": "3rd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "Critical Request Error: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Max retries exceeded with url: /v1beta/models/gemini-3-flash-preview:generateContent (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)')))",
+            "triage_category": "Pending Clinical Assessment",
+            "recommended_first_aid": "Cool with room-temperature water. Do not apply ice.",
+            "warning_signs": "Fever, foul odor, spreading redness, pus.",
+            "infection_risk": "Pending Review",
+            "healing_time": "Undetermined",
+            "tissue_depth": "Deeper Assessment Required",
+            "cnn_confidence": "58.62%"
+        },
+        "timestamp": "2026-04-19 18:20:56",
+        "patient": {
+            "name": "joshua",
+            "age": "51",
+            "gender": "Male"
+        }
+    },
+    {
+        "image": "uploads/img396_jpg.rf.5cb1f6115b45ae122ba9a4799e329587.jpg",
+        "burn_type": "3rd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "Extensive full-thickness burns to the face, involving the periorbital region and eyelids. Visible charring and deep tissue destruction suggest severe thermal or chemical injury with likely ocular involvement.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Call emergency services immediately. Do not apply ice, butter, or ointments. Loosely cover with a clean, dry, non-stick dressing. If chemical-related, flush eyes with clean water for at least 20 minutes.",
+            "warning_signs": "Facial burns, difficulty breathing, vision loss, and deep tissue damage are life-threatening emergencies.",
+            "infection_risk": "High",
+            "healing_time": "Months, requires specialized surgery and long-term care",
+            "tissue_depth": "Subcutaneous",
+            "cnn_confidence": "58.62%"
+        },
+        "timestamp": "2026-04-19 18:26:19",
+        "patient": {
+            "name": "Chris",
+            "age": "21",
+            "gender": "Male"
+        }
+    },
+    {
+        "image": "uploads/img396_jpg.rf.5cb1f6115b45ae122ba9a4799e329587.jpg",
+        "burn_type": "3rd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "Severe, full-thickness (third-degree) burns affecting the facial and periocular regions. Extensive tissue destruction, charring, and likely ocular involvement are present.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Call emergency services (911) immediately. Do not apply ice, water, or ointments. Cover loosely with a clean, dry, non-adherent dressing. Monitor airway and breathing.",
+            "warning_signs": "Any facial burn, especially involving the eyes or suspected inhalation, is a critical emergency. Watch for difficulty breathing, rapid swelling, or signs of shock.",
+            "infection_risk": "High",
+            "healing_time": "Months; will require extensive surgical reconstruction and long-term care.",
+            "tissue_depth": "Subcutaneous (Full-thickness)",
+            "cnn_confidence": "58.62%"
+        },
+        "timestamp": "2026-04-19 18:26:59",
+        "patient": {
+            "name": "Liza",
+            "age": "56",
+            "gender": "Female"
+        }
+    },
+    {
+        "image": "uploads/img445_jpg.rf.aec16da41baef8a6fc6aa015f6aba6f4.jpg",
+        "burn_type": "3rd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "Extensive burn to the dorsal foot and toes showing signs of deep partial-thickness to full-thickness injury with significant tissue compromise and potential necrosis.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Cover the area with a clean, dry, non-adherent dressing and seek immediate emergency medical evaluation. Do not apply ice or home remedies.",
+            "warning_signs": "Fever, increasing pain, numbness, foul odor, or pus drainage.",
+            "infection_risk": "High",
+            "healing_time": "4-12 weeks; likely requires specialized surgical intervention.",
+            "tissue_depth": "Deep Dermis to Subcutaneous",
+            "cnn_confidence": "99.04%"
+        },
+        "timestamp": "2026-04-19 18:30:58",
+        "patient": {
+            "name": "kelly",
+            "age": "55",
+            "gender": "Female"
+        }
+    },
+    {
+        "image": "uploads/img1282_jpg.rf.f0c461767c2de9e70783c65fc12b8c9a.jpg",
+        "burn_type": "3rd_degree",
+        "report": {
+            "is_burn": true,
+            "clinical_note": "A extensive and severe burn on the palm of the hand and fingers, showing deep tissue involvement with areas of full-thickness damage, slough, and exposed dermis.",
+            "triage_category": "Red (Specialized Center)",
+            "recommended_first_aid": "Immediately seek emergency medical care at a specialized burn unit. Cover the wound with a clean, dry, non-adherent dressing and elevate the hand.",
+            "warning_signs": "Inability to move fingers, loss of sensation, spreading redness, foul odor, or fever.",
+            "infection_risk": "High",
+            "healing_time": "Several months; likely requires surgical intervention and long-term rehabilitation.",
+            "tissue_depth": "Dermis and Subcutaneous",
+            "cnn_confidence": "99.37%"
+        },
+        "timestamp": "2026-04-20 14:04:33",
+        "patient": {
+            "name": "abc",
+            "age": "44",
+            "gender": "Male"
+        }
+    }
+]

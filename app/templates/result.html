@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-11">
+
+        <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+            <i class="bi bi-file-earmark-medical fs-2 me-3" style="color: var(--primary-blue);"></i>
+            <div>
+                <h3 class="mb-0 fw-bold" style="color: var(--deep-blue);">Full Clinical Diagnostic Report</h3>
+                <p class="text-muted small mb-0">Automated AI Assessment & Triage System</p>
+            </div>
+            <div class="ms-auto d-flex gap-2">
+                <button class="btn btn-outline-danger" onclick="downloadPDF('downloadable-report', 'New_Scan')"><i
+                        class="bi bi-file-pdf"></i> Save PDF</button>
+                <button class="btn btn-outline-secondary" onclick="window.print()"><i
+                        class="bi bi-printer"></i></button>
+                <a href="/" class="btn-clinical"><i class="bi bi-arrow-counterclockwise"></i> New Scan</a>
+            </div>
+        </div>
+
+        <div id="downloadable-report">
+            {% include 'report_snippet.html' %}
+        </div> <!-- end printable wrapper -->
+    </div>
+</div>
+{% endblock %}

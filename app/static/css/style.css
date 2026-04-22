@@ -1,0 +1,74 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8faff;
+  color: #2a2a2a;
+}
+
+/* Navbar */
+.navbar-brand {
+  font-size: 1.4rem;
+}
+.text-teal {
+  color: #00a6a6 !important;
+}
+.nav-link {
+  font-weight: 500;
+  color: #333 !important;
+}
+.nav-link:hover {
+  color: #00a6a6 !important;
+}
+
+/* Upload Box */
+.upload-box {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.btn-analyze {
+  background: linear-gradient(90deg, #00a6a6, #58c6c6);
+  border: none;
+  border-radius: 50px;
+  padding: 12px 28px;
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-analyze:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Result Card */
+.result-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.result-card img {
+  border-radius: 12px;
+  max-width: 280px;
+}
+.alert-info {
+  background-color: #e7f9f9;
+  border: 1px solid #00a6a6;
+  color: #005f5f;
+  text-align: left;
+}
+
+/* Account & History */
+.account-card, .history-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 3px 18px rgba(0,0,0,0.08);
+}
+
+.alert-info {
+  max-height: 300px;
+  overflow-y: auto;
+}

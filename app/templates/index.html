@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <div class="clinical-card text-center mb-5">
+      <h2 style="font-weight: 700; color: var(--deep-blue);"><i class="bi bi-file-medical"></i> Clinical Diagnostic Scan
+      </h2>
+      <p style="color: var(--text-muted);">Upload a high-resolution image of the affected dermal area for automated
+        severity classification.</p>
+
+      <form method="POST" action="/predict" enctype="multipart/form-data" class="clinical-form mt-4 text-start">
+        
+        <!-- Patient Metadata -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 10px;">Patient Full Name</label>
+            <input type="text" name="patient_name" class="form-control" placeholder="e.g. John Doe" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 10px;">Patient Age</label>
+            <input type="number" name="patient_age" class="form-control" placeholder="Years" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted text-uppercase" style="font-size: 10px;">Gender</label>
+            <select name="patient_gender" class="form-select">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Custom Upload Zone -->
+        <div class="upload-zone position-relative mb-4" onclick="document.getElementById('fileInput').click()">
+          <i class="bi bi-cloud-arrow-up display-3" style="color: var(--primary-blue);"></i>
+          <h5 class="mt-3" style="color: var(--text-main);">Drag & drop or Click to browse</h5>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">Supports JPEG, PNG. Max size 10MB.</p>
+          <input type="file" name="image" id="fileInput" accept="image/*" required style="display:none;"
+            onchange="previewImage(event)">
+
+          <div id="imagePreviewContainer"
+            style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:#FAFCFE; border-radius:12px; align-items:center; justify-content:center; flex-direction: column; z-index: 10;">
+            <img id="imagePreview" src="" alt="Preview"
+              style="max-height:80%; max-width:80%; border-radius:12px; object-fit:contain; box-shadow: var(--shadow-soft);">
+            <div class="mt-3" style="font-weight:600; color:var(--deep-blue);"><i
+                class="bi bi-check-circle-fill text-success"></i> Image Selected</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-clinical btn-lg w-100"><i class="bi bi-cpu"></i> Initiate Scan</button>
+      </form>
+    </div>
+
+    <!-- Instructions / Specs Grid -->
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="clinical-card h-100 p-4 text-center">
+          <i class="bi bi-shield-check fs-2" style="color: var(--primary-blue);"></i>
+          <h6 class="fw-bold mt-2" style="color: var(--text-main);">Verified Security</h6>
+          <p class="small text-muted mb-0">Patient data is processed ephemerally and meets standard compliance.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="clinical-card h-100 p-4 text-center">
+          <i class="bi bi-layers text-warning fs-2"></i>
+          <h6 class="fw-bold mt-2" style="color: var(--text-main);">Dual-Layer AI</h6>
+          <p class="small text-muted mb-0">Pre-screened via Advanced AI models before deep CNN severity classification.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="clinical-card h-100 p-4 text-center">
+          <i class="bi bi-clock-history fs-2" style="color: var(--primary-blue);"></i>
+          <h6 class="fw-bold mt-2" style="color: var(--text-main);">Instant Record</h6>
+          <p class="small text-muted mb-0">Automated history logging for physician timeline review.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function previewImage(event) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var output = document.getElementById('imagePreview');
+      output.src = reader.result;
+      document.getElementById('imagePreviewContainer').style.display = 'flex';
+    };
+    if (event.target.files[0]) {
+      reader.readAsDataURL(event.target.files[0]);
+    }
+  }
+</script>
+{% endblock %}

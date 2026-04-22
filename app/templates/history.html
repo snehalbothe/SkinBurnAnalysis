@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-12 text-center">
+        <h3 class="fw-bold mb-1" style="color: var(--deep-blue);">
+            <i class="bi bi-journal-medical me-2"></i>Clinical History
+        </h3>
+        <p class="text-muted small">Showing records for <strong>{{ account.hospital if account and account.hospital else
+                'HealthCare Medical Center' }}</strong></p>
+    </div>
+</div>
+
+<div class="row mb-4 justify-content-center">
+    <div class="col-md-10">
+        <div
+            class="d-flex flex-wrap gap-3 align-items-center justify-content-between p-3 bg-white border rounded shadow-sm">
+            <!-- View Switcher -->
+            <div class="btn-group" role="group">
+                <button type="button" id="btn-view-cards" class="btn btn-outline-primary active px-4"
+                    onclick="setViewMode('cards')">
+                    <i class="bi bi-grid-3x3-gap-fill me-2"></i> Grid View
+                </button>
+                <button type="button" id="btn-view-table" class="btn btn-outline-primary px-4"
+                    onclick="setViewMode('table')">
+                    <i class="bi bi-view-list me-2"></i> List View
+                </button>
+            </div>
+
+            <!-- Global Search & Filter -->
+            <div class="d-flex gap-2 flex-grow-1" style="max-width: 500px;">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" id="scanSearch" class="form-control border-start-0 ps-0"
+                        placeholder="Search audit logs...">
+                </div>
+                <select id="severityFilter" class="form-select w-auto">
+                    <option value="all">Levels</option>
+                    <option value="3rd">Critical</option>
+                    <option value="2nd">Urgent</option>
+                    <option value="1st">Stable</option>
+                </select>
+            </div>
+
+            <a href="/" class="btn-clinical"><i class="bi bi-plus-lg"></i> New</a>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center mb-5">
+    <div class="col-md-10">
+        {% if history|length == 0 %}
+        <div class="text-center py-5 bg-white rounded border">
+            <i class="bi bi-database-exclamation display-3 text-muted opacity-25"></i>
+            <h5 class="mt-3 fw-bold text-muted">Zero clinical records found</h5>
+            <p class="text-muted small">Weekly audit window currently empty.</p>
+        </div>
+        {% else %}
+
+        <div id="history-container" class="view-mode-cards">
+            <!-- GRID VIEW (Image Centric) -->
+            <div class="cards-only">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    {% for entry in history %}
+                    {% set severity_slug = 'none' %}
+                    {% if "3rd" in entry.burn_type %}{% set severity_slug = 'sev-3rd' %}
+                    {% elif "2nd" in entry.burn_type %}{% set severity_slug = 'sev-2nd' %}
+                    {% elif "1st" in entry.burn_type %}{% set severity_slug = 'sev-1st' %}{% endif %}
+
+                    <div class="col history-item-card" data-severity="{{ severity_slug }}"
+                        data-search-text="{{ entry.patient.name if entry.patient else 'Anonymous' }} {{ entry.burn_type }} {{ entry.timestamp }} SCAN-{{ loop.index }}">
+                        <div class="card h-100 border-0 shadow-sm overflow-hidden clinical-hover-card"
+                            data-bs-toggle="modal" data-bs-target="#scanModal{{ loop.index }}">
+                            <div class="position-relative">
+                                <img src="{{ url_for('static', filename=entry.image) }}" class="card-img-top"
+                                    style="height: 180px; object-fit: cover;">
+                                <div class="position-absolute top-0 end-0 m-2">
+                                    {% if severity_slug == '3rd' %}<span class="badge bg-danger">Critical</span>
+                                    {% elif severity_slug == '2nd' %}<span
+                                        class="badge bg-warning text-dark">Urgent</span>
+                                    {% elif severity_slug == '1st' %}<span class="badge bg-success">Stable</span>
+                                    {% else %}<span class="badge bg-secondary">N/A</span>{% endif %}
+                                </div>
+                            </div>
+                            <div class="card-body p-3">
+                                <h6 class="fw-bold text-dark mb-1">{% if entry.patient %}{{ entry.patient.name }}{% else
+                                    %}Anonymous Patient{% endif %}</h6>
+                                <p class="text-muted small mb-0"><i class="bi bi-tag me-1"></i>{% if "Not a Skin Burn"
+                                    in entry.burn_type
+                                    %}Unrelated Scan{% else %}{{ entry.burn_type | replace('_', ' ') | title }}{% endif
+                                    %}</p>
+                                <div class="mt-2 text-primary small fw-bold">SCAN-{{ loop.index }} <i
+                                        class="bi bi-chevron-right ms-1"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- LIST VIEW (Text Centric) -->
+            <div class="table-only">
+                <div class="list-group shadow-sm border rounded overflow-hidden">
+                    {% for entry in history %}
+                    {% set severity_slug = 'none' %}
+                    {% if "3rd" in entry.burn_type %}{% set severity_slug = 'sev-3rd' %}
+                    {% elif "2nd" in entry.burn_type %}{% set severity_slug = 'sev-2nd' %}
+                    {% elif "1st" in entry.burn_type %}{% set severity_slug = 'sev-1st' %}{% endif %}
+
+                    <div class="list-group-item list-group-item-action p-3 history-table-row border-start-0 border-end-0"
+                        data-severity="{{ severity_slug }}"
+                        data-search-text="{{ entry.patient.name if entry.patient else 'Anonymous' }} {{ entry.burn_type }} {{ entry.timestamp }} SCAN-{{ loop.index }}"
+                        data-bs-toggle="modal" data-bs-target="#scanModal{{ loop.index }}">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="status-indicator {{ severity_slug }}"></div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark">{{ entry.patient.name if entry.patient else
+                                        'Anonymous User' }} (SCAN-{{ loop.index }})</h6>
+                                    <small class="text-muted">{{ entry.timestamp }} • {% if "Not a Skin Burn" in
+                                        entry.burn_type %}Non-Burn Assessment{% else %}{{ entry.burn_type | replace('_',
+                                        ' ') | title }} Diagnosis{% endif %}</small>
+                                </div>
+                            </div>
+                            <div class="text-muted"><i class="bi bi-chevron-right fs-5"></i></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Global Modals (Hidden) -->
+{% for entry in history %}
+{% set rep = entry.report if entry.report else {} %}
+<div class="modal fade" id="scanModal{{ loop.index }}" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0 pb-0 px-4 pt-4">
+                <h5 class="fw-bold">Audit Record: SCAN-{{ loop.index }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                {% if entry.patient %}
+                <div class="mb-3 p-2 rounded border"
+                    style="background: rgba(67, 97, 238, 0.05); border-color: rgba(67, 97, 238, 0.1) !important;">
+                    <span class="small fw-bold text-primary text-uppercase" style="font-size: 9px;">Patient
+                        Profile</span>
+                    <div class="text-dark fw-bold">{{ entry.patient.name }} (Age: {{ entry.patient.age }}, {{
+                        entry.patient.gender }})</div>
+                </div>
+                {% endif %}
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <img src="{{ url_for('static', filename=entry.image) }}"
+                            class="img-fluid rounded border shadow-sm">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="mb-4">
+                            <h6 class="text-uppercase fw-bold text-muted small mb-2">Diagnostic Intelligence</h6>
+                            <p class="mb-0 fs-6">{{ rep.get('clinical_note', 'No notes available.') }}</p>
+                        </div>
+                        <div class="p-3 bg-light rounded border">
+                            <div class="row text-center mb-0">
+                                <div class="col-4 border-end"><small
+                                        class="text-muted d-block small">Depth</small><strong class="small">{{
+                                        rep.get('tissue_depth', 'N/A') }}</strong></div>
+                                <div class="col-4 border-end"><small
+                                        class="text-muted d-block small">Risk</small><strong class="small">{{
+                                        rep.get('infection_risk', 'N/A') }}</strong></div>
+                                <div class="col-4"><small class="text-muted d-block small">Healing</small><strong
+                                        class="small">{{ rep.get('healing_time', 'N/A') }}</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-0">
+                <button class="btn btn-outline-danger btn-sm px-4 fw-bold"
+                    onclick="downloadPDF('full-report-pdf-{{ loop.index }}', 'Patient_Audit_{{ loop.index }}')">
+                    <i class="bi bi-file-earmark-pdf"></i> Download Report
+                </button>
+                <button class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+            <!-- Background Container for PDF Generation -->
+            <div style="position: absolute; left: -9999px;">
+                <div id="full-report-pdf-{{ loop.index }}">
+                    {% with img=entry.image, burn_type=entry.burn_type, report=rep, timestamp=entry.timestamp,
+                    scan_id='SCAN-'+loop.index|string, account=account, patient=entry.patient %}
+                    {% include 'report_snippet.html' %}{% endwith %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<style>
+    #history-container.view-mode-cards .table-only {
+        display: none;
+    }
+
+    #history-container.view-mode-table .cards-only {
+        display: none;
+    }
+
+    .clinical-hover-card {
+        transition: all 0.2s ease;
+        cursor: pointer;
+        border: 1px solid #eee !important;
+    }
+
+    .clinical-hover-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-blue) !important;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .status-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .status-indicator.sev-3rd {
+        background-color: #ef4444;
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+    }
+
+    .status-indicator.sev-2nd {
+        background-color: #f59e0b;
+        box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+    }
+
+    .status-indicator.sev-1st {
+        background-color: #10b981;
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+    }
+
+    .status-indicator.none {
+        background-color: #94a3b8;
+    }
+
+    .list-group-item-action {
+        cursor: pointer;
+        transition: background 0.2s;
+        border-left: 4px solid transparent !important;
+    }
+
+    .list-group-item-action:hover {
+        background-color: #f8fafc;
+        border-left-color: var(--primary-blue) !important;
+    }
+</style>
+
+<script>
+    function setViewMode(mode) {
+        const container = document.getElementById('history-container');
+        const btnCards = document.getElementById('btn-view-cards');
+        const btnTable = document.getElementById('btn-view-table');
+
+        if (mode === 'cards') {
+            container.classList.remove('view-mode-table');
+            container.classList.add('view-mode-cards');
+            btnCards.classList.add('active');
+            btnTable.classList.remove('active');
+        } else {
+            container.classList.remove('view-mode-cards');
+            container.classList.add('view-mode-table');
+            btnTable.classList.add('active');
+            btnCards.classList.remove('active');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('scanSearch');
+        const severityFilter = document.getElementById('severityFilter');
+        const cards = document.querySelectorAll('.history-item-card');
+        const rows = document.querySelectorAll('.history-table-row');
+
+        function filterReports() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const severityTerm = severityFilter.value;
+
+            const process = (elements, activeDisplay) => {
+                elements.forEach(el => {
+                    const text = el.getAttribute('data-search-text').toLowerCase();
+                    const severity = el.getAttribute('data-severity');
+                    const matchesSearch = text.includes(searchTerm);
+                    const matchesSeverity = severityTerm === 'all' || severity === severityTerm;
+
+                    el.style.display = (matchesSearch && matchesSeverity) ? activeDisplay : 'none';
+                });
+            };
+
+            process(cards, 'block');
+            process(rows, 'block');
+        }
+
+        searchInput.addEventListener('input', filterReports);
+        severityFilter.addEventListener('change', filterReports);
+    });
+</script>
+{% endblock %}
