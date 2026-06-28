@@ -13,7 +13,7 @@ from tensorflow.keras.models import load_model
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from gemini_image_check import is_skin_burn_image
 
-load_dotenv()
+load_dotenv(override=True)  # Force reload updated values from .env
 
 app = Flask(__name__)
 

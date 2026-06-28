@@ -47,10 +47,15 @@ app/static/uploads/*
 
 # Data & Database Logs
 # Uncomment the line below if you want to keep history.json local-only
-# data/history.json
+data/history.json
 *.sqlite3
 *.db
 *.log
 
 # Large Datasets & Models
 dataset/
+*.h5
+
+# Scratch files (contains temporary scripts and potential credentials)
+scratch/
+

@@ -6,7 +6,7 @@ from PIL import Image
 import google.generativeai as genai
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 def resize_image_for_api(image_path, max_size=(1024, 1024)):
     """

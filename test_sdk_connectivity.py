@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from PIL import Image
 import io
 
-load_dotenv()
+load_dotenv(override=True)
 
 def test_sdk_connectivity():
     api_key = os.getenv("GEMINI_API_KEY")

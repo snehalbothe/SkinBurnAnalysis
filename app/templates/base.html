@@ -337,8 +337,6 @@
       const element = document.getElementById(elementId);
       if (!element) return;
 
-      window.scrollTo(0, 0);
-
       const opt = {
         margin: 0,
         filename: 'Clinical_Report_' + scanId + '.pdf',
@@ -346,22 +344,50 @@
         html2canvas: {
           scale: 2,
           useCORS: true,
-          scrollY: 0,
-          windowWidth: 1200, // Safe buffer for centering
-          backgroundColor: '#FFFFFF'
+          backgroundColor: '#FFFFFF',
+          onclone: function (clonedDoc) {
+            const clonedEl = clonedDoc.getElementById(elementId);
+            if (clonedEl) {
+              // Ensure the element itself is visible
+              clonedEl.style.opacity = '1';
+              clonedEl.style.display = 'block';
+              clonedEl.style.visibility = 'visible';
+              
+              // Unhide any hidden parent container in the cloned document
+              let parent = clonedEl.parentElement;
+              while (parent && parent !== clonedDoc.body) {
+                parent.style.opacity = '1';
+                parent.style.display = 'block';
+                parent.style.visibility = 'visible';
+                parent.style.pointerEvents = 'auto';
+                // Reset any absolute positioning/hiding that would shrink the parent
+                if (parent.style.zIndex === '-9999' || parent.style.opacity === '0') {
+                  parent.style.position = 'relative';
+                  parent.style.zIndex = 'auto';
+                }
+                parent = parent.parentElement;
+              }
+
+              // Style the report view inside the cloned element for optimal PDF layout
+              const reportView = clonedEl.querySelector('.report-paper-view');
+              if (reportView) {
+                reportView.style.boxShadow = 'none';
+                reportView.style.border = 'none';
+                reportView.style.margin = '0 auto';
+                reportView.style.width = '800px';
+                reportView.style.padding = '40px';
+                reportView.style.display = 'block';
+                reportView.style.visibility = 'visible';
+                reportView.style.opacity = '1';
+              }
+            }
+          }
         },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
         pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
       };
 
-      // Force pure white and remove web borders before capture
-      const reportView = element.querySelector('.report-paper-view');
-      if (reportView) {
-          reportView.style.boxShadow = 'none';
-          reportView.style.border = 'none';
-      }
-
-      html2pdf().set(opt).from(element).save();
+      html2pdf().set(opt).from(element).save(opt.filename);
     }
   </script>
 

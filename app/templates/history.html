@@ -74,10 +74,10 @@
                                 <img src="{{ url_for('static', filename=entry.image) }}" class="card-img-top"
                                     style="height: 180px; object-fit: cover;">
                                 <div class="position-absolute top-0 end-0 m-2">
-                                    {% if severity_slug == '3rd' %}<span class="badge bg-danger">Critical</span>
-                                    {% elif severity_slug == '2nd' %}<span
+                                    {% if severity_slug == 'sev-3rd' %}<span class="badge bg-danger">Critical</span>
+                                    {% elif severity_slug == 'sev-2nd' %}<span
                                         class="badge bg-warning text-dark">Urgent</span>
-                                    {% elif severity_slug == '1st' %}<span class="badge bg-success">Stable</span>
+                                    {% elif severity_slug == 'sev-1st' %}<span class="badge bg-success">Stable</span>
                                     {% else %}<span class="badge bg-secondary">N/A</span>{% endif %}
                                 </div>
                             </div>
@@ -185,7 +185,7 @@
                 <button class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Close</button>
             </div>
             <!-- Background Container for PDF Generation -->
-            <div style="position: absolute; left: -9999px;">
+            <div style="position: absolute; top: 0; left: 0; width: 800px; opacity: 0; pointer-events: none; z-index: -9999;">
                 <div id="full-report-pdf-{{ loop.index }}">
                     {% with img=entry.image, burn_type=entry.burn_type, report=rep, timestamp=entry.timestamp,
                     scan_id='SCAN-'+loop.index|string, account=account, patient=entry.patient %}
